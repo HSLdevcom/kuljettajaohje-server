@@ -1,0 +1,12 @@
+node_modules
+coverage
+megalinter-reports
+package-lock.json
+lcov.info
+junit.xml
+LICENSE
+AGENTS.md
+CLAUDE.md
+.env*
+.github
+.mega-linter.yml
