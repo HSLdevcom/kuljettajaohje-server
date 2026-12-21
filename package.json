@@ -3,9 +3,22 @@
   "version": "1.0.5",
   "description": "Backend for hsl-map-web-ui",
   "main": "app.js",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node -r dotenv/config app.js"
+    "start": "node -r dotenv/config app.js",
+    "format": "prettier --write .",
+    "lint:check": "prettier --check .",
+    "lint:mega": "npx --yes mega-linter-runner@9 --flavor javascript --release v9.6.0",
+    "lint:mega:fix": "npx --yes mega-linter-runner@9 --flavor javascript --release v9.6.0 --fix",
+    "lint:mega:changed": "npx --yes mega-linter-runner@9 --flavor javascript --release v9.6.0 -e VALIDATE_ALL_CODEBASE=false",
+    "test:unit": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info --test-reporter=junit --test-reporter-destination=junit.xml \"test/**/*.test.js\"",
+    "check-and-build": "npm run lint:check && npm run test:unit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HSLdevcom/kuljettajaohje-server.git"
   },
   "author": "HSLdevcom",
   "license": "AGPL-3.0-only",
@@ -20,16 +33,10 @@
     "lodash": "4.18.1",
     "pg": "8.7.1",
     "react": "^16.0.0",
-    "react-dom": "^16.0.0",
-    "uuid": "^8.3.2"
+    "react-dom": "^16.0.0"
   },
-  "resolutions": {
-    "minimatch": "9.0.9",
-    "lodash": "4.18.1",
-    "path-to-regexp": "0.1.13",
-    "browserslist": "4.28.7",
-    "@babel/plugin-transform-modules-systemjs": "7.29.4",
-    "js-cookie": "3.0.7"
+  "devDependencies": {
+    "prettier": "^3.9.10"
   },
   "overrides": {
     "minimatch": "9.0.9",

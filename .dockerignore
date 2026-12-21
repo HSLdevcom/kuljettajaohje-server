@@ -1,0 +1,13 @@
+.git
+.github
+.gitignore
+node_modules
+.env
+.env.dev
+test
+coverage
+lcov.info
+junit.xml
+megalinter-reports
+AGENTS.md
+CLAUDE.md

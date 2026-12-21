@@ -1,9 +1,9 @@
-import React from "react";
+import React from 'react';
 
-const PATH_PREFIX = '/'
+const PATH_PREFIX = '/';
 
 const AdminView = () => {
-  const message = "";
+  const message = '';
   return (
     <>
       <h3>Set UI message</h3>
@@ -32,7 +32,7 @@ const AdminView = () => {
         </fieldset>
       </form>
     </>
-  )
+  );
 };
 
 export default AdminView;
